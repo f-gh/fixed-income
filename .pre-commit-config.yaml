@@ -6,10 +6,4 @@ repos:
         name: Ruff formatting
         entry: python -m ruff format
         language: system
-        types: [python, jupyter]
-
-      - id: ruff-format-notebook
-        name: Ruff formatting (Jupyter notebooks)
-        entry:  python -m ruff format
-        language: system
-        files: \.ipynb$
+        types_or: [python, jupyter]
