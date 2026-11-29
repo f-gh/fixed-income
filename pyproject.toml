@@ -25,6 +25,7 @@ dev = [
     "scipy-stubs",
     "pre-commit",
     "ipykernel",
+    "scikit-learn",
 ]
 
 [tool.setuptools.packages.find]
