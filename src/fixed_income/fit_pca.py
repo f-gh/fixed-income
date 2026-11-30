@@ -57,7 +57,7 @@ def apply_yield_curve_sign_conventions(eigenvectors):
     if eigenvectors[-1, 1] < 0:
         eigenvectors[:, 1] *= -1
 
-    # If the third component (curvature) is negative for the medium yields (4), flip the sign of entire component
+    # If the third component (curvature) is negative for the medium yields , flip the sign of entire component
     start = round(n_maturities / 4)
     end = round(3 * n_maturities / 4)
     if eigenvectors[start:end, 2].mean() < 0:
