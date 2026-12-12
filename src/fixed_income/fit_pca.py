@@ -44,7 +44,7 @@ def apply_yield_curve_sign_conventions(eigenvectors):
         raise ValueError("At least three components are required")
 
     # At least four maturities are required
-    if eigenvectors.shape[1] < 3:
+    if eigenvectors.shape[0] < 4:
         raise ValueError("At least four maturities are required")
 
     n_maturities = eigenvectors.shape[0]

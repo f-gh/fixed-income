@@ -195,3 +195,15 @@ def test_apply_yield_curve_sign_conventions():
     assert signed_eigenvectors[:, 0].mean() >= 0
     assert signed_eigenvectors[-1, 1] >= 0
     assert signed_eigenvectors[1:3, 2].mean() >= 0
+
+
+def test_reject_fewer_than_four_maturities():
+    eigenvectors = np.eye(3)
+    with pytest.raises(ValueError, match="At least four maturities are required"):
+        apply_yield_curve_sign_conventions(eigenvectors)
+
+
+def test_reject_fewer_than_three_components():
+    eigenvectors = np.eye(2)
+    with pytest.raises(ValueError, match="At least three components are required"):
+        apply_yield_curve_sign_conventions(eigenvectors)
