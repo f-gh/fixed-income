@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from fixed_income.fit_pca import fit_pca, apply_yield_curve_sign_conventions
+from fixed_income.fit_pca import apply_yield_curve_sign_conventions, fit_pca
 
 iris = np.array(
     [

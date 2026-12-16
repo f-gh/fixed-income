@@ -5,7 +5,8 @@ from numpy.typing import NDArray
 from fixed_income.nss_curve import fit_ns, fit_nss
 
 
-# This helper function selects the best lambda or lambda and mu and their betas based on 3 error criteria
+# This helper function selects the best lambda or lambda and mu and their betas
+# based on 3 error criteria
 def select_best_fits(search_result):
     search_result = {
         key: value for key, value in search_result.items() if value["success"]
@@ -97,7 +98,7 @@ def ns_linesearch(
 def nss_gridsearch(
     maturities: NDArray[np.float64],
     rates: NDArray[np.float64],
-    lambda_values: NDArray[np.float64],
+    lambda_values: NDArray[np.float64] | None = None,
     mu_values: NDArray[np.float64] | None = None,
 ):
 
@@ -109,6 +110,12 @@ def nss_gridsearch(
     search_result = {}
     for lmbda in lambda_values:
         for mu in mu_values:
+            # If the loading factors become equal,
+            # NSS model effectively becomes NS model.
+            # This if, prevents that situation.
+            if np.isclose(lmbda, mu):
+                continue
+
             result = fit_nss(
                 maturities,
                 rates,

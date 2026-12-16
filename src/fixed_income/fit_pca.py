@@ -1,7 +1,6 @@
 import numpy as np
 from numpy import linalg as LA
 
-
 # General implementation of pca
 
 
@@ -49,15 +48,18 @@ def apply_yield_curve_sign_conventions(eigenvectors):
 
     n_maturities = eigenvectors.shape[0]
 
-    # If the average of first component (level) is negative, flip the sign of component
+    # If the average of first component (level) is negative,
+    # flip the sign of component
     if eigenvectors[:, 0].mean() < 0:
         eigenvectors[:, 0] *= -1
 
-    # If the second component (slope) is negative for the longest yield, flip the sign of entire component
+    # If the second component (slope) is negative for the longest yield,
+    # flip the sign of entire component
     if eigenvectors[-1, 1] < 0:
         eigenvectors[:, 1] *= -1
 
-    # If the third component (curvature) is negative for the medium yields , flip the sign of entire component
+    # If the third component (curvature) is negative for the medium yields,
+    # flip the sign of entire component
     start = round(n_maturities / 4)
     end = round(3 * n_maturities / 4)
     if eigenvectors[start:end, 2].mean() < 0:

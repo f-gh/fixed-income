@@ -1,8 +1,18 @@
+# venv
 .venv/
+
+# python
 __pycache__/
 *.pyc
 *.egg-info/
+
+# pytest
 .pytest_cache/
+
+# coverage 
 .coverage
+.coverage.*
 htmlcov/
+
+# jupyter
 .ipynb_checkpoints/
